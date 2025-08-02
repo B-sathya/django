@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{blog_title | default:"document"}}</title>
+
+  <!-- ✅ Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+  <!-- ✅ Django Static CSS --> 
+  <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+  <style>
+
+    body {
+      background: #eeeeee;
+    }
+    .navbar {
+      background: #212529;
+    }
+    .navbar a {
+      color: #fff !important;
+    }
+    .card {
+      border: 1px solid #ddd;
+    }
+    .category {
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<!-- header content-->
+ {% include 'blog/includes/header.html' %}
+  <!-- Latest Posts Section -->
+<!-- dynamic conent-->>
+ {% block content %}
+ {% endblock %}
+
+   <!-- footer content-->
+ {% include 'blog/includes/footer.html' %}
+

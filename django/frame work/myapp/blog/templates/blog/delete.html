@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Edit Message</h2>
+    <form method="post" action="">
+        {% csrf_token %}
+        <p>Are You Sure You Wanna Delete this "{{obj}}?"</p>
+        <a href="{{request.HTTP_REFFERER}}">Go Back  </a>
+        <input type="submit" value = "Confirm" />
+    
+    </form>
+</div>
+{% endblock %}
